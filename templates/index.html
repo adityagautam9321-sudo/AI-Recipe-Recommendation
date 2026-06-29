@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Recipe Chef — Smart Cooking Recommender</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <div class="app-card">
+    <header class="app-header">
+      <div class="brand-badge">
+        <i data-lucide="sparkles"></i> AI Powered
+      </div>
+      <h1>AI Recipe Chef</h1>
+      <p class="subtitle">Turn your leftover ingredients into an extraordinary meal instantly.</p>
+    </header>
+
+    <main class="app-body">
+      <div class="input-group">
+        <label for="ingredients" class="field-label">
+          <i data-lucide="refrigerator"></i> What's in your kitchen?
+        </label>
+        <div class="input-wrapper">
+          <input type="text" id="ingredients" placeholder="e.g., chicken breast, basmati rice, cherry tomatoes" autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="servings-control">
+          <span class="field-label"><i data-lucide="users"></i> Servings</span>
+          <div class="stepper">
+            <button id="decrease" type="button" aria-label="Decrease servings"><i data-lucide="minus"></i></button>
+            <span id="servingCount">2</span>
+            <button id="increase" type="button" aria-label="Increase servings"><i data-lucide="plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <button id="getRecipeBtn" class="primary-btn">
+        <span>Generate Recipe</span>
+        <i data-lucide="cooking-pot"></i>
+      </button>
+
+      <div id="loading" class="state-box loading-state hidden">
+        <div class="spinner"></div>
+        <p>Curating your perfect culinary formula...</p>
+      </div>
+
+      <div id="error" class="state-box error-state hidden">
+        <i data-lucide="alert-circle"></i>
+        <span id="errorText">Something went wrong. Let's try that again.</span>
+      </div>
+
+      <div id="result" class="recipe-result hidden">
+        <div class="result-header">
+          <i data-lucide="chef-hat" class="chef-icon"></i>
+          <h2 id="recipeTitle">Gourmet Creation</h2>
+        </div>
+        
+        <hr class="divider">
+
+        <div class="recipe-content">
+          <section class="recipe-section">
+            <h3><i data-lucide="shopping-list"></i> Required Ingredients</h3>
+            <ul id="ingredientList" class="custom-list check-list"></ul>
+          </section>
+          
+          <section class="recipe-section">
+            <h3><i data-lucide="list-ordered"></i> Step-by-Step Directions</h3>
+            <ol id="stepsList" class="custom-list ordered-list"></ol>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    lucide.createIcons();
+  </script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
