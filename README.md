@@ -27,7 +27,6 @@ An AI-powered web application that recommends recipes based on ingredients avail
 pip install -r requirements.txt
 
 3. Add your Gemini API key in a `.env` file
-
 4. Run
 
 python app.py
